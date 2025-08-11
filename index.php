@@ -23,7 +23,7 @@ require_once('servico.php');
 echo "<div class='container'>";
 
 
-$cliente = new Cliente("livia", "996454469","luizgustavo3@gmail.com","24","masculino","43520987865","5768378748376","1,70","assis","são paulo");
+$cliente = new Cliente("livia", "996454469","livia.lima@gmail.com","24","feminino","43520987865","5768378748376","1,65","assis","são paulo");
 
 
 echo '<div class "echo">' . $cliente->nome . '</div>';
