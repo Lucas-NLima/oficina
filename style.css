@@ -1,0 +1,77 @@
+/* styles.css */
+
+/* variáveis fáceis de ajustar */
+:root{
+  --bg-start: #3b3f49; /* azul escuro */
+  --bg-end:   #0d1415; /* turquesa */
+  --content-width: 980px;
+  --gap-size: 1.25rem; /* espaçamento entre os "echo" */
+  --echo-padding: 0.8rem 1.1rem;
+  --echo-radius: 10px;
+  --echo-bg: rgba(255,255,255,0.08);
+  --echo-border: rgba(255,255,255,0.12);
+  --text-color: #ffffff;
+}
+
+/* fundo degradê e centralização da viewport inteira */
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color: var(--text-color);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body{
+  /* gradiente linear suave */
+  background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;      /* centraliza verticalmente */
+  justify-content: center;  /* centraliza horizontalmente */
+  padding: 2rem;            /* garante espaçamento em telas pequenas */
+  box-sizing: border-box;
+  flex-direction: column;
+}
+
+/* container que organiza os echoes em coluna centralizada */
+.container{
+  width: 100%;
+  max-width: var(--content-width);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-size);     /* espaçamento entre os itens (.echo) */
+  align-items: center;      /* centraliza cada linha/elemento horizontalmente */
+  justify-content: center;
+  text-align: center;       /* texto centralizado */
+  backdrop-filter: blur(6px); /* efeito sutil (opcional) */
+  -webkit-backdrop-filter: blur(6px);
+  padding: 2rem;
+  box-sizing: border-box;
+  border-radius: 16px;
+  /* borda e sombra sutis para destacar o bloco no gradiente */
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow: 0 10px 30px rgba(158, 236, 13, 0.45);
+}
+
+/* estilo para cada output do echo */
+.echo{
+  width: 100%;                  /* ocupa a largura do container, ajusta se quiser */
+  max-width: 720px;             /* limita o tamanho */
+  padding: var(--echo-padding);
+  border-radius: var(--echo-radius);
+  background: var(--echo-bg);
+  border: 1px solid var(--echo-border);
+  box-sizing: border-box;
+  font-size: 1rem;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+/* ajustes responsivos */
+@media (max-width: 520px){
+  :root{ --gap-size: 0.9rem; --echo-padding: 0.6rem 0.9rem; }
+  .container{ padding: 1rem; }
+  .echo{ font-size: 0.95rem; max-width: 100%; }
+}
